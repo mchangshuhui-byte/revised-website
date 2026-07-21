@@ -7,7 +7,9 @@ import AboutUsView from './components/AboutUsView';
 import BrandsView from './components/BrandsView';
 import BookTourView from './components/BookTourView';
 import FloatingConcierge from './components/FloatingConcierge';
+import UXImprovementsPanel from './components/UXImprovementsPanel';
 import { TourBooking } from './types';
+import { DiscussionEmbed } from 'disqus-react';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<string>('solutions');
@@ -142,11 +144,37 @@ export default function App() {
         {renderActiveView()}
       </main>
 
+      {/* Disqus Forum Integration */}
+      <section id="disqus-forum" className="bg-gray-50 border-t border-gray-150 py-12">
+        <div className="max-w-4xl mx-auto px-4 md:px-6">
+          <div className="mb-6 text-center">
+            <h2 className="text-xl font-bold text-justco-dark mb-1.5 tracking-tight">Community Discussion</h2>
+            <p className="text-gray-500 text-xs leading-relaxed max-w-md mx-auto">
+              Have questions or feedback? Leave a comment below or join our vibrant community discussion.
+            </p>
+          </div>
+          <div className="bg-white p-5 md:p-8 rounded-custom border border-gray-150/60 shadow-sm">
+            <DiscussionEmbed
+              shortname="uiux-replica"
+              config={{
+                url: typeof window !== 'undefined' ? window.location.href : 'https://just-co-replica.vercel.app/',
+                identifier: `justco-replica-${activeTab}`,
+                title: `JustCo Replica - ${activeTab.toUpperCase()}`,
+                language: 'en_US'
+              }}
+            />
+          </div>
+        </div>
+      </section>
+
       {/* Main Footer layout */}
       <Footer setActiveTab={handleSetActiveTab} />
 
       {/* Interactive Floating widgets for quick assistance */}
       <FloatingConcierge activeTab={activeTab} setActiveTab={handleSetActiveTab} />
+
+      {/* Floating UX Design Insights Side Panel */}
+      <UXImprovementsPanel />
     </div>
   );
 }
